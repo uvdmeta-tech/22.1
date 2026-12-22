@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12070b">
+<title>A Mischievous Little Fairytale — For Ashi 💜</title>
+<style>
+:root{--gold:#f4d69a;--white:#fff8fb;--pink:#ffc9e2;--red:#ff7b9b;--shadow:#10050a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#10070b;color:var(--white);font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;overflow-x:hidden}
+button{font:inherit}
+#stage{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#351421,#10070b 72%)}
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.3s ease;pointer-events:none}
+.bg-video.visible{opacity:1}
+#shade{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,#09030735,#08030755 45%,#08030775)}
+#sparkles{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.spark{position:absolute;color:#ffe8bd;text-shadow:0 0 12px currentColor;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+#intro{position:fixed;inset:0;z-index:20;background:#080408;display:grid;place-items:center;transition:opacity 1.5s ease}
+#intro video{width:100%;height:100%;object-fit:contain;background:#080408}
+#intro .start{position:absolute;bottom:8%;border:1px solid #f1d29b;border-radius:999px;background:#1b0b14d9;color:#fff;padding:13px 22px;box-shadow:0 0 22px #eac78388}
+#transition{position:fixed;inset:0;z-index:15;background:#080408;display:none;place-items:center;opacity:0;transition:opacity 1s ease}
+#transition.show{display:grid;opacity:1}
+#transition video{width:100%;height:100%;object-fit:contain;background:#080408}
+#transitionWords{position:absolute;bottom:12%;font-size:clamp(30px,8vw,54px);color:#fff;text-shadow:0 0 10px #fff,0 0 28px #ffb5e0;text-align:center;opacity:0;transition:opacity 1s}
+#book{width:min(100%,760px);min-height:100svh;margin:auto;padding:22px 16px 28px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.page{display:none;min-height:calc(100svh - 50px);width:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px clamp(14px,5vw,42px);animation:appear 1.25s ease both}
+.page.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(15px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-shadow:0 0 15px #e8c47c;margin-bottom:18px}
+h1,h2{font-weight:normal;line-height:1.15;margin:0 0 18px}
+h1{font-size:clamp(37px,9vw,62px);color:#fff7e9;text-shadow:0 2px 5px #16090a,0 0 16px #e9c47d,0 0 32px #e9b9d7}
+h2{font-size:clamp(28px,7vw,45px);color:#fff8fb;text-shadow:0 2px 5px #12050a,0 0 18px #ffb9d9}
+p{max-width:620px;font-size:clamp(16px,4vw,19px);line-height:1.78;margin:9px auto;color:#fff8fb;text-shadow:0 2px 9px #080307,0 0 15px #12050a}
+.small{font:14px/1.7 Arial,sans-serif;color:#fff3f8}
+.gold{color:#ffe1a8;text-shadow:0 0 14px #e8bd6f,0 2px 5px #170b08}
+.black-glow{color:#080509;text-shadow:0 0 2px #fff1f7,0 0 8px #fff1f7,0 0 16px #fff1f7,1px 2px 4px #fff}
+.red-box{margin:22px 0 8px;padding:15px 22px;border:1px solid #ff7d94;border-radius:18px;background:#310812bb;color:#fff4f6;box-shadow:0 0 24px #ff315b88;cursor:pointer}
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:23px}
+.btn{border:1px solid #f2d49b;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#8a6338e8,#4d2d2be8);color:#fff9ee;box-shadow:0 0 20px #d7ae6b55;cursor:pointer;min-width:130px}
+.btn.secondary{background:#210c16d9;border-color:#e9a8c6}
+.btn:active{transform:scale(.97)}
+.media{width:min(100%,430px);margin:14px auto;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #0009}
+.media video{display:block;width:100%;max-height:48svh;object-fit:contain;background:#080408}
+.inline-video{width:min(100%,480px);max-height:52svh;object-fit:contain;margin:15px auto;border-radius:18px;box-shadow:0 10px 35px #0009}
+.signature{margin-top:18px;color:#ffe2aa;font-size:23px;font-style:italic;text-shadow:0 0 14px #d5a85b}
+.note{font:12px/1.6 Arial,sans-serif;color:#ffe7f1;opacity:.9;margin-top:10px}
+#counter{position:fixed;top:13px;right:15px;z-index:8;font:11px Arial,sans-serif;letter-spacing:2px;color:#fff0dc;text-shadow:0 1px 8px #000}
+.hidden{display:none!important}
+@media(max-height:720px){.page{padding-top:25px;padding-bottom:25px}p{line-height:1.62;font-size:15px}.inline-video{max-height:39svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video class="bg-video" id="bgVideo" autoplay muted loop playsinline></video>
+  <div id="shade"></div>
+  <div id="sparkles" aria-hidden="true"></div>
+  <div id="counter">01 / 07</div>
+
+  <div id="intro">
+    <video id="introVideo" playsinline webkit-playsinline preload="auto"></video>
+    <button class="start" id="startIntro">Tap to begin 💜</button>
+  </div>
+
+  <div id="transition">
+    <video id="transitionVideo" playsinline webkit-playsinline preload="auto"></video>
+    <div id="transitionWords">US? 💜 My Lily</div>
+  </div>
+
+  <main id="book">
+    <!-- PAGE 1 -->
+    <section class="page active" data-bg="golden-bg.mp4">
+      <div class="eyebrow gold">A little surprise, just for you</div>
+      <h1>I made something<br>for youuu... 🤭💗</h1>
+      <p class="small">A little surprise, just for you, my little lily...</p>
+      <div class="media"><video id="catVideo" playsinline controls preload="metadata"></video></div>
+      <p>Wanna see thattt? 🤭💗</p>
+      <div class="btn-row">
+        <button class="btn" id="yes1">YES 💗</button>
+        <button class="btn secondary" id="no1">NO 😭</button>
+      </div>
+      <p id="noMessage" class="small hidden">😭😭 I made something for youuu... You don't wanna see it? 😣🥺 Reallyyy? 🥺🥺🥺<br>Pretty please? 🤭💗</p>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" data-bg="red-hearts-bg.mp4">
+      <div class="eyebrow">A little thing from my heart</div>
+      <h2>You really wanna see thattt? 🤭❤️</h2>
+      <p>Are you excited for it, my cute lily? 🥺</p>
+      <p>You know something, my little lily? ❤️</p>
+      <p>Out of all the little things this world could give me, you're the person I wish to keep close. I don't need a thousand wonderful things when the one I want most is you. Your silly little jokes, your adorable expressions, your laughter and all those tiny things that make you, YOU. I wouldn't trade those for anything. 🤭</p>
+      <p>You're the one I want to keep choosing, today and in all the little tomorrows. ❤️</p>
+      <button class="red-box" id="to3">Tap here to see what's nexttt 🥹❤️</button>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" data-bg="purple-floral-bg.mp4">
+      <div class="eyebrow black-glow">A few little things I notice</div>
+      <h2 class="black-glow">Ohhh, my little lily... 🤭</h2>
+      <p class="black-glow">Can I tell you something? There are so many little things about you that make me ridiculously fond of you. 💗</p>
+      <p class="black-glow">Your green tea lipstick... Girl, why does that little shade make you look so adorable? You have absolutely no idea how easily you make me blush with it. 🤭</p>
+      <p class="black-glow">When you use your serum... All I can think about is how cute your expressions are. It makes me want to gently squish those soft cheeks and tell you how adorable you are. 😭💗</p>
+      <p class="black-glow">Bella Vita and French perfume... That fragrance combination is honestly unfair. One little mention of it and my imagination is already melting. How can someone make even a fragrance feel like a favourite memory? 🥹</p>
+      <p class="black-glow">It's never just the lipstick, the perfume or the little routines. It's the girl behind all those little things. Your silly side, your attitude, your laughter, your expressions and the way you make ordinary moments feel special.</p>
+      <p class="black-glow">I like all those little things about you, Ashi. Every single one. 🤍</p>
+      <div class="signature">— uv 💜</div>
+      <button class="btn" id="to4">Next page ✧</button>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" data-bg="page4-bg.mp4">
+      <div class="eyebrow gold">A tiny reminder from uv</div>
+      <h2 class="gold">Come here, my little lilyyy 🥺💗</h2>
+      <p>First of all, who's allowed to be so precious and still forget to take proper care of herself? Hmm? 🤨🤭</p>
+      <p>My pretty girl, I wish I could make these uncomfortable days a little easier for you.<br>So here's your tiny reminder from uv:</p>
+      <p>🌷 Drink your water, princess. No negotiations!<br>🧸 Rest whenever your body asks for it.<br>🍓 Eat something yummy and don't forget your little treats.<br>💗 Don't force yourself to do everything when you need a break.<br>🥺 And if you're feeling a little grumpy, quiet or extra sensitive, that's okay too. You don't have to explain every little feeling.</p>
+      <p>You know what I wish? 💜</p>
+      <p>I wish I could place a fluffy kitten beside you, surround you with purple lilies, bring you your favourite snacks and remind you every now and then that you're doing enough.</p>
+      <p>No need to be a strong princess every day. Even princesses deserve a little pampering. 🤭👑</p>
+      <p>Now take care of yourself for me, okayyy?</p>
+      <div class="signature">— your uv 💜</div>
+      <button class="btn" id="to5">Enter the next page 💗</button>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page" data-bg="page4-bg.mp4">
+      <div class="eyebrow gold">A thought about all the tomorrows</div>
+      <h2 class="gold">A little thought, my lily…</h2>
+      <video class="inline-video" id="page5Video" playsinline controls preload="metadata"></video>
+      <p>My little lily, if someday my journey in this world comes to an end, I hope the memories I leave behind carry a little of your laughter, your kindness and all the beautiful moments we shared. And until that faraway day, I want to spend my time making more memories with you. You're someone I'll always be grateful to have met.</p>
+      <div class="signature">— uv 💜</div>
+      <button class="btn" id="to6">Next page ✧</button>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page" data-bg="page4-bg.mp4">
+      <div class="eyebrow">A winter promise</div>
+      <h2>This winter, I'm your little snowman, my little lily… ☃️💗</h2>
+      <video class="inline-video" id="snowmanVideo" playsinline controls preload="metadata"></video>
+      <p>My princess, this winter, let me be your little snowman. 🤭</p>
+      <p>Whenever the snow falls, imagine your snowman standing right beside your little winter garden, keeping a tiny promise for you.</p>
+      <p>I promise to keep listening to your endless stories, remembering your smallest details, cheering for your happiest moments and being patient with you on the difficult days.</p>
+      <p>When you feel like laughing, I'll happily be silly with you. When you need someone to listen, I'll give you my attention. And when the world feels a little cold, I hope my kindness can bring you some warmth.</p>
+      <p>I don't want to be a snowman who disappears when winter ends. I want to keep choosing kindness, patience and care in every season that comes.</p>
+      <p>So, my little lily, whenever you see a snowman, remember this silly promise from your uv:</p>
+      <p>Every winter, every spring, and through all the seasons ahead, I'll keep finding little ways to make you smile. 🥺💜</p>
+      <div class="signature">— your snowman, uv ☃️💗</div>
+      <button class="btn" id="to7">One last page 💜</button>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section class="page" data-bg="page4-bg.mp4">
+      <div class="eyebrow gold">The last page</div>
+      <h2 class="gold">My little lily… 💜</h2>
+      <video class="inline-video" id="finalVideo" playsinline controls preload="metadata"></video>
+      <div id="finalMessage" class="hidden">
+        <p>i want you only you ashi</p>
+        <p>will you let me become your plss i promise i will do everything just give me a chance uhmm please and lemme prove that you can say me yours one day infront of anyone please 🥺</p>
+        <div class="heart">♡</div>
+        <p class="signature">The End… or perhaps, the beginning of something beautiful. 💜</p>
+      </div>
+      <p id="finalHint" class="small">When the video finishes, your message will appear here. 💗</p>
+    </section>
+  </main>
+</div>
+
+<script>
+/*
+  VIDEO FILES:
+  Put the videos in the SAME folder as index.html.
+  Replace the filenames below with the exact filenames of your clips.
+  The four recently uploaded clips are listed in the last four entries, but
+  their roles are not guessed here because the correct mapping is not known.
+*/
+const ASSETS = {
+  intro: "intro.mp4",
+  transition: "transition.mp4",
+  goldenBackground: "golden-bg.mp4",
+  cat: "cat-video.mp4",
+  heartsBackground: "red-hearts-bg.mp4",
+  purpleBackground: "purple-floral-bg.mp4",
+  page4Background: "page4-bg.mp4",
+  page5: "1000043718.mp4",
+  snowman: "1000043714.mp4",
+  final: "1000043713.mp4",
+  extraUploadedClip: "1000043712.mp4"
+};
+
+const pages = [...document.querySelectorAll(".page")];
+const bg = document.getElementById("bgVideo");
+const intro = document.getElementById("intro");
+const introVideo = document.getElementById("introVideo");
+const transition = document.getElementById("transition");
+const transitionVideo = document.getElementById("transitionVideo");
+const transitionWords = document.getElementById("transitionWords");
+let current = 0;
+let transitionBusy = false;
+
+function setSource(el, src) {
+  if (!el || !src) return;
+  el.src = src;
+  el.load();
+}
+setSource(introVideo, ASSETS.intro);
+setSource(transitionVideo, ASSETS.transition);
+setSource(document.getElementById("catVideo"), ASSETS.cat);
+setSource(document.getElementById("page5Video"), ASSETS.page5);
+setSource(document.getElementById("snowmanVideo"), ASSETS.snowman);
+setSource(document.getElementById("finalVideo"), ASSETS.final);
+
+function bgForPage(index) {
+  const key = pages[index].dataset.bg;
+  const src = key === "golden-bg.mp4" ? ASSETS.goldenBackground :
+              key === "red-hearts-bg.mp4" ? ASSETS.heartsBackground :
+              key === "purple-floral-bg.mp4" ? ASSETS.purpleBackground :
+              ASSETS.page4Background;
+  if (bg.dataset.current !== src) {
+    bg.pause();
+    bg.src = src;
+    bg.dataset.current = src;
+    bg.load();
+  }
+  bg.muted = true;
+  bg.loop = true;
+  bg.play().catch(() => {});
+}
+function stopPageVideos() {
+  document.querySelectorAll(".page video").forEach(v => {
+    if (!v.paused) v.pause();
+  });
+}
+function showPage(index) {
+  if (index < 0 || index >= pages.length) return;
+  stopPageVideos();
+  pages[current].classList.remove("active");
+  current = index;
+  pages[current].classList.remove("active");
+  void pages[current].offsetWidth;
+  pages[current].classList.add("active");
+  document.getElementById("counter").textContent =
+    String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
+  bgForPage(current);
+}
+function fadeIntroToFirstPage() {
+  intro.style.opacity = "0";
+  setTimeout(() => { intro.style.display = "none"; showPage(0); }, 1500);
+}
+document.getElementById("startIntro").addEventListener("click", () => {
+  introVideo.play().then(() => {
+    document.getElementById("startIntro").classList.add("hidden");
+  }).catch(() => {
+    // If autoplay is blocked, the user can tap the video controls.
+    introVideo.controls = true;
+  });
+});
+introVideo.addEventListener("ended", fadeIntroToFirstPage);
+introVideo.addEventListener("error", () => {
+  // Missing intro file? Keep the experience usable with a tap-to-enter fallback.
+  document.getElementById("startIntro").textContent = "Tap to enter the fairytale 💜";
+  document.getElementById("startIntro").onclick = fadeIntroToFirstPage;
+});
+
+function playTransition(nextIndex, showUsWords=false) {
+  if (transitionBusy) return;
+  transitionBusy = true;
+  stopPageVideos();
+  transition.style.display = "grid";
+  requestAnimationFrame(() => transition.classList.add("show"));
+  transitionWords.style.opacity = showUsWords ? "1" : "0";
+  setSource(transitionVideo, ASSETS.transition);
+  const finish = () => {
+    transition.classList.remove("show");
+    transition.style.opacity = "0";
+    setTimeout(() => {
+      transition.style.display = "none";
+      transition.style.opacity = "";
+      transitionWords.style.opacity = "0";
+      showPage(nextIndex);
+      transitionBusy = false;
+    }, 1000);
+  };
+  transitionVideo.onended = finish;
+  transitionVideo.onerror = finish;
+  transitionVideo.play().catch(() => {
+    // A missing transition video should not trap the reader.
+    setTimeout(finish, 800);
+  });
+}
+document.getElementById("no1").addEventListener("click", () => {
+  document.getElementById("noMessage").classList.remove("hidden");
+});
+document.getElementById("yes1").addEventListener("click", () => playTransition(1));
+document.getElementById("to3").addEventListener("click", () => playTransition(2));
+document.getElementById("to4").addEventListener("click", () => playTransition(3, true));
+document.getElementById("to5").addEventListener("click", () => playTransition(4));
+document.getElementById("to6").addEventListener("click", () => showPage(5));
+document.getElementById("to7").addEventListener("click", () => showPage(6));
+
+const finalVideo = document.getElementById("finalVideo");
+finalVideo.addEventListener("ended", () => {
+  document.getElementById("finalHint").classList.add("hidden");
+  document.getElementById("finalMessage").classList.remove("hidden");
+});
+finalVideo.addEventListener("error", () => {
+  document.getElementById("finalHint").textContent =
+    "The video file could not be found. The final message is available below.";
+  document.getElementById("finalMessage").classList.remove("hidden");
+});
+
+// Gentle decorative sparkles.
+const sparkleLayer = document.getElementById("sparkles");
+for (let i=0;i<26;i++) {
+  const s=document.createElement("span");
+  s.className="spark";
+  s.textContent=["✦","✧","·","❀"][i%4];
+  s.style.left=(Math.random()*100)+"%";
+  s.style.top=(Math.random()*100)+"%";
+  s.style.fontSize=(9+Math.random()*13)+"px";
+  s.style.animationDelay=(Math.random()*3)+"s";
+  s.style.animationDuration=(2+Math.random()*3)+"s";
+  sparkleLayer.appendChild(s);
+}
+
+// First page can also be opened if the intro clip is missing.
+if (!ASSETS.intro) fadeIntroToFirstPage();
+</script>
+</body>
+</html>
