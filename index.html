@@ -299,12 +299,18 @@ p{
   background:#080408
 }
 
+/* LARGE LAST 3 VIDEOS */
 .inline-video{
-  width:min(100%,480px);
-  max-height:52svh;
+  width:min(98%,900px);
+  height:75svh;
+  height:75dvh;
+  min-height:360px;
+  max-height:850px;
   object-fit:contain;
-  margin:15px auto;
-  border-radius:18px;
+  display:block;
+  margin:18px auto;
+  border-radius:20px;
+  background:#080408;
   box-shadow:0 10px 35px #0009
 }
 
@@ -350,7 +356,9 @@ p{
   }
 
   .inline-video{
-    max-height:39svh
+    height:65svh;
+    height:65dvh;
+    min-height:300px
   }
 }
 
@@ -493,7 +501,8 @@ p{
 
       <h2 class="gold">A little thought, my lily…</h2>
 
-      <video class="inline-video" id="page5Video" playsinline controls preload="metadata"></video>
+      <video class="inline-video" id="page5Video"
+        autoplay loop playsinline controls preload="auto"></video>
 
       <p>My little lily, if someday my journey in this world comes to an end, I hope the memories I leave behind carry a little of your laughter, your kindness and all the beautiful moments we shared. And until that faraway day, I want to spend my time making more memories with you. You're someone I'll always be grateful to have met.</p>
 
@@ -509,7 +518,8 @@ p{
 
       <h2>This winter, I'm your little snowman, my little lily… ☃️💗</h2>
 
-      <video class="inline-video" id="snowmanVideo" playsinline controls preload="metadata"></video>
+      <video class="inline-video" id="snowmanVideo"
+        autoplay loop playsinline controls preload="auto"></video>
 
       <p>My princess, this winter, let me be your little snowman. 🤭</p>
 
@@ -537,7 +547,8 @@ p{
 
       <h2 class="gold">My little lily… 💜</h2>
 
-      <video class="inline-video" id="finalVideo" playsinline controls preload="metadata"></video>
+      <video class="inline-video" id="finalVideo"
+        autoplay loop playsinline controls preload="auto"></video>
 
       <div id="finalMessage" class="hidden">
         <p>i want you only you ashi</p>
@@ -549,7 +560,7 @@ p{
         <p class="signature">The End… or perhaps, the beginning of something beautiful. 💜</p>
       </div>
 
-      <p id="finalHint" class="small">When the video finishes, your message will appear here. 💗</p>
+      <p id="finalHint" class="small">When the video finishes its first play, your message will appear here. 💗</p>
     </section>
 
   </main>
@@ -622,10 +633,8 @@ function bgForPage(index) {
     key === "purple-floral-bg.mp4" ? ASSETS.purpleBackground :
     ASSETS.page4Background;
 
-  // Make background visible
   bg.classList.add("visible");
 
-  // Load new background only when it changes
   if (bg.dataset.current !== src) {
     bg.pause();
     bg.removeAttribute("src");
@@ -636,14 +645,12 @@ function bgForPage(index) {
     bg.load();
   }
 
-  // Mobile-friendly background video setup
   bg.muted = true;
   bg.defaultMuted = true;
   bg.loop = true;
   bg.autoplay = true;
   bg.playsInline = true;
 
-  // Try to start playback
   const playPromise = bg.play();
 
   if (playPromise !== undefined) {
@@ -661,6 +668,21 @@ function bgForPage(index) {
 function stopPageVideos() {
   document.querySelectorAll(".page video").forEach(v => {
     if (!v.paused) v.pause();
+  });
+}
+
+/* PLAY VIDEOS ON ACTIVE PAGE */
+function playActivePageVideos() {
+  const activeVideos = pages[current].querySelectorAll("video");
+
+  activeVideos.forEach(video => {
+    const promise = video.play();
+
+    if (promise !== undefined) {
+      promise.catch(error => {
+        console.log("Video autoplay may need a tap:", video.id, error);
+      });
+    }
   });
 }
 
@@ -686,6 +708,9 @@ function showPage(index) {
     String(pages.length).padStart(2, "0");
 
   bgForPage(current);
+
+  // Start the current page's video with sound enabled
+  playActivePageVideos();
 }
 
 /* INTRO FADE */
@@ -763,10 +788,8 @@ function playTransition(nextIndex, showUsWords = false) {
 
     finished = true;
 
-    // Show next page behind the transition
     showPage(nextIndex);
 
-    // Fade transition video and words away
     transitionWords.style.opacity = "0";
     transition.style.opacity = "0";
 
@@ -815,12 +838,29 @@ document.getElementById("to7").addEventListener("click", () => {
   showPage(6);
 });
 
-/* FINAL VIDEO MESSAGE */
+/* FINAL VIDEO MESSAGE
+   Reveal the message at the end of the first play.
+   The video keeps looping afterward.
+*/
 const finalVideo = document.getElementById("finalVideo");
+let finalMessageShown = false;
 
-finalVideo.addEventListener("ended", () => {
+function revealFinalMessage() {
+  if (finalMessageShown) return;
+
+  finalMessageShown = true;
+
   document.getElementById("finalHint").classList.add("hidden");
   document.getElementById("finalMessage").classList.remove("hidden");
+}
+
+finalVideo.addEventListener("timeupdate", () => {
+  if (
+    finalVideo.duration &&
+    finalVideo.currentTime >= finalVideo.duration - 0.35
+  ) {
+    revealFinalMessage();
+  }
 });
 
 finalVideo.addEventListener("error", () => {
